@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: `dark:` applies when <html> has the `dark` class
+   (set by the inline script in index.html and by ThemeToggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+}
